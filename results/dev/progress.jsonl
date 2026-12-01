@@ -1,0 +1,12 @@
+{"step": "ours", "seed": 0, "noise": 0.2, "condition": "gaussian", "seconds": {"erm": 0.014, "genie": 0.011, "term": 1.863, "l1": 1.339}}
+{"step": "ours", "seed": 0, "noise": 0.2, "condition": "shuffle", "seconds": {"erm": 0.01, "genie": 0.008, "term": 2.379, "l1": 1.467}}
+{"step": "ours", "seed": 0, "noise": 0.4, "condition": "gaussian", "seconds": {"erm": 0.009, "genie": 0.008, "term": 2.635, "l1": 1.173}}
+{"step": "ours", "seed": 0, "noise": 0.4, "condition": "shuffle", "seconds": {"erm": 0.011, "genie": 0.007, "term": 2.557, "l1": 1.443}}
+{"step": "ours", "seed": 0, "noise": 0.8, "condition": "gaussian", "seconds": {"erm": 0.012, "genie": 0.005, "term": 3.413, "l1": 1.502}}
+{"step": "ours", "seed": 0, "noise": 0.8, "condition": "shuffle", "seconds": {"erm": 0.01, "genie": 0.004, "term": 2.672, "l1": 1.925}}
+{"step": "ours", "seed": 1, "noise": 0.2, "condition": "gaussian", "seconds": {"erm": 0.014, "genie": 0.048, "term": 3.272, "l1": 2.052}}
+{"step": "ours", "seed": 1, "noise": 0.2, "condition": "shuffle", "seconds": {"erm": 0.01, "genie": 0.007, "term": 2.32, "l1": 1.631}}
+{"step": "ours", "seed": 1, "noise": 0.4, "condition": "gaussian", "seconds": {"erm": 0.014, "genie": 0.01, "term": 3.749, "l1": 1.865}}
+{"step": "ours", "seed": 1, "noise": 0.4, "condition": "shuffle", "seconds": {"erm": 0.014, "genie": 0.042, "term": 2.394, "l1": 1.721}}
+{"step": "ours", "seed": 1, "noise": 0.8, "condition": "gaussian", "seconds": {"erm": 0.022, "genie": 0.013, "term": 3.364, "l1": 1.299}}
+{"step": "ours", "seed": 1, "noise": 0.8, "condition": "shuffle", "seconds": {"erm": 0.013, "genie": 0.007, "term": 2.3, "l1": 1.32}}

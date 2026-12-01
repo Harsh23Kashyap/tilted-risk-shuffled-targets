@@ -1,0 +1,9 @@
+{
+ "slug": "study-072",
+ "institution": "Carnegie Mellon University",
+ "area": "machine learning: robust regression with tilted losses under label corruption",
+ "accent": "#2299bb",
+ "type_pairing": "Athelas headings / PT Sans text and labels / Menlo RMSE figures (system stacks)",
+ "archetype": "assay record split: question and the paper's result first, our study after, one evidence inspector, one slope chart",
+ "signature": "crossing slope: mean test RMSE of TERM, L1 and Genie ERM drawn from N(5, 5) replacement to shuffled targets, with TERM's stain-blue line crossing L1; a setting tag on every section heading"
+}

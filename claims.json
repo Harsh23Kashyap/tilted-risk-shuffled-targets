@@ -1,0 +1,287 @@
+{
+ "claims": [
+  {
+   "id": "C1",
+   "text": "At 40% target corruption, over 22 of 22 evaluation splits, TERM's test RMSE edge over L1 shrank by a mean of 0.296 when the corrupted targets were shuffled among the corrupted rows instead of replaced with N(5, 5) draws (95% t interval 0.255 to 0.336).",
+   "label": "actual local execution",
+   "evidence": [
+    "results/runs/main/analysis.json#/primary/noise",
+    "results/runs/main/analysis.json#/primary/delta_shuffle_minus_gaussian/n",
+    "results/runs/main/analysis.json#/primary/delta_shuffle_minus_gaussian/mean",
+    "results/runs/main/analysis.json#/primary/delta_shuffle_minus_gaussian/ci95"
+   ],
+   "display_values": [
+    "40%",
+    "22",
+    "0.296",
+    "5",
+    "0.255",
+    "0.336",
+    "95%"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "The interval half-width is 0.041, inside the 0.10 precision floor, and the whole interval lies above the frozen target of 0.10; the frozen analysis script labels the outcome A.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/runs/main/analysis.json#/primary/delta_shuffle_minus_gaussian/half_width",
+    "results/runs/main/analysis.json#/primary/outcome",
+    "PROTOCOL.md",
+    "results/freeze.json"
+   ],
+   "display_values": [
+    "0.041",
+    "0.10"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "The shrink was above 0.01 on 22 of 22 splits and below -0.01 on 0 of 22 (exact two-sided sign test p = 4.8e-7).",
+   "label": "actual local execution",
+   "evidence": [
+    "results/runs/main/analysis.json#/primary/splits_delta_above_eps",
+    "results/runs/main/analysis.json#/primary/splits_delta_below_minus_eps",
+    "results/runs/main/analysis.json#/primary/sign_test_p"
+   ],
+   "display_values": [
+    "0.01",
+    "22",
+    "0",
+    "-0.01",
+    "4.8e-7"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "Of TERM's total weight, the 1,307 corrupted rows (out of 3,268 training rows) received 0.079 under N(5, 5) noise and 0.260 under shuffling; uniform weights would give 0.400. The paired rise is 0.181 (95% interval 0.177 to 0.184).",
+   "label": "actual local execution",
+   "evidence": [
+    "results/runs/main/records.jsonl",
+    "results/runs/main/analysis.json#/primary/weight_share_rise_shuffle_minus_gaussian/mean",
+    "results/runs/main/analysis.json#/primary/weight_share_rise_shuffle_minus_gaussian/ci95"
+   ],
+   "display_values": [
+    "1,307",
+    "3,268",
+    "0.079",
+    "0.260",
+    "0.400",
+    "0.181",
+    "0.177",
+    "0.184"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "TERM minus L1 test RMSE at 40% was -0.190 (95% interval -0.225 to -0.154) under N(5, 5) replacement and 0.106 (0.071 to 0.141) under shuffled targets.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/runs/main/analysis.json#/primary/term_minus_l1/gaussian/mean",
+    "results/runs/main/analysis.json#/primary/term_minus_l1/gaussian/ci95",
+    "results/runs/main/analysis.json#/primary/term_minus_l1/shuffle/mean",
+    "results/runs/main/analysis.json#/primary/term_minus_l1/shuffle/ci95"
+   ],
+   "display_values": [
+    "40%",
+    "-0.190",
+    "-0.225",
+    "-0.154",
+    "0.106",
+    "0.071",
+    "0.141"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "TERM was worse than L1 on 0 of 22 splits under N(5, 5) replacement and on 21 of 22 splits under shuffled targets, so the edge reversed rather than only shrinking.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/runs/main/records.jsonl"
+   ],
+   "display_values": [
+    "0",
+    "22",
+    "21"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "Mean test RMSE over the 22 splits at 40%: ERM 2.816 and 1.200, TERM (t = -2) 1.158 and 1.205, L1 1.348 and 1.099, Genie ERM 1.080 and 1.080, under N(5, 5) replacement and shuffling respectively.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/runs/main/analysis.json#/primary/mean_test_rmse"
+   ],
+   "display_values": [
+    "2.816",
+    "1.200",
+    "-2",
+    "1.158",
+    "1.205",
+    "1.348",
+    "1.099",
+    "1.080"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "Secondary, descriptive only: the same shrink was 0.063 at 20% corruption (0.039 to 0.087) and 2.763 at 80% (2.634 to 2.892).",
+   "label": "actual local execution",
+   "evidence": [
+    "results/runs/main/analysis.json#/secondary_descriptive/0/delta_shuffle_minus_gaussian",
+    "results/runs/main/analysis.json#/secondary_descriptive/1/delta_shuffle_minus_gaussian"
+   ],
+   "display_values": [
+    "0.063",
+    "20%",
+    "0.039",
+    "0.087",
+    "2.763",
+    "80%",
+    "2.634",
+    "2.892"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "On 2 development splits, the released script and our reimplementation agree on 20 of 20 test RMSE values (largest difference 0.0), and TERM and ERM land within 0.20 RMSE of Table 1 at all 3 noise shares, for example TERM 1.094 at 40% against the paper's 1.10.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/baseline/comparison.json",
+    "BASELINE_FIDELITY.md"
+   ],
+   "display_values": [
+    "2",
+    "20",
+    "0.0",
+    "0.20",
+    "1",
+    "3",
+    "1.094",
+    "40%",
+    "1.10"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "Two Table 1 cells differ under the released defaults: L1 at 40% gave 1.361 against the paper's 1.70, and Genie ERM at 80% gave 1.772 against 1.04, where the released oracle fits 654 clean rows with 411 columns; we read both as differences in setup.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/baseline/comparison.json",
+    "BASELINE_FIDELITY.md"
+   ],
+   "display_values": [
+    "1",
+    "40%",
+    "1.361",
+    "1.70",
+    "80%",
+    "1.772",
+    "1.04",
+    "654",
+    "411"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "A separately written validator passed 9 of 9 checks, recomputed the mean shrink as 0.2957 (0.2550 to 0.3363) and outcome A, refit ERM and Genie ERM in closed form for 3 splits (36 fits, largest difference 0), and rejected 7 of 7 planted corruptions.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/main-validation.json#/passed",
+    "results/main-validation.json#/checks",
+    "results/main-validation.json#/corruption_tests",
+    "results/main-validation.json#/recomputed"
+   ],
+   "display_values": [
+    "9",
+    "0.2957",
+    "0.2550",
+    "0.3363",
+    "3",
+    "36",
+    "0",
+    "7"
+   ]
+  },
+  {
+   "id": "C12",
+   "text": "A second run of the full extension reproduced 132 of 132 records with a largest absolute difference of 0.0 over 25 compared fields (4 timing fields excluded) and outcome A, in the existing locked environment rather than a freshly built one.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/rerun.json#/matched",
+    "results/rerun.json#/records_compared",
+    "results/rerun.json#/max_abs_difference",
+    "results/rerun.json#/environment"
+   ],
+   "display_values": [
+    "132",
+    "0.0",
+    "25",
+    "4"
+   ]
+  },
+  {
+   "id": "C13",
+   "text": "The protocol, code and lockfile were frozen locally before the evaluation run, not pre-registered in public.",
+   "label": "locally frozen",
+   "evidence": [
+    "results/freeze.json",
+    "PROTOCOL.md"
+   ],
+   "display_values": []
+  },
+  {
+   "id": "C14",
+   "text": "Limits: one dataset (4,085 compounds, 411 features), one tilt (t = -2), one control (L1) and the released default learning rate of 0.1, with no tuning for either method.",
+   "label": "actual local execution",
+   "evidence": [
+    "PROTOCOL.md",
+    "GAP.md",
+    "results/runs/main/records.jsonl"
+   ],
+   "display_values": [
+    "4,085",
+    "411",
+    "-2",
+    "0.1"
+   ]
+  },
+  {
+   "id": "C15",
+   "text": "The first planned endpoint, TERM's closure of the ERM-to-Genie gap, would have needed 572 splits to clear the precision floor, because shuffling barely hurts ERM; it was replaced before the protocol was frozen.",
+   "label": "authored diagnostic",
+   "evidence": [
+    "results/dev/power.json"
+   ],
+   "display_values": [
+    "572"
+   ]
+  },
+  {
+   "id": "C16",
+   "text": "Not run: a rerun in a freshly built environment from the lockfile, and the Huber, STIR and CRR rows of Table 1.",
+   "label": "unrun",
+   "evidence": [
+    "CONTINUATION.md"
+   ],
+   "display_values": [
+    "1"
+   ]
+  },
+  {
+   "id": "C17",
+   "text": "Paper: Tilted Empirical Risk Minimization (Li, Beirami, Sanjabi, Smith, ICLR 2021, arXiv 2007.01162v2), Table 1, Drug Discovery linear regression; code: the authors' MIT-licensed repository at commit ac3c01d.",
+   "label": "actual local execution",
+   "evidence": [
+    "SOURCES.md",
+    "SELECTION.md"
+   ],
+   "display_values": [
+    "2021",
+    "2007.01162",
+    "2",
+    "1"
+   ]
+  }
+ ]
+}

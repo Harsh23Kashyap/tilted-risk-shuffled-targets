@@ -1,0 +1,107 @@
+{
+  "paper": {
+    "title": "Tilted Empirical Risk Minimization",
+    "version": "arXiv 2007.01162v2 (ICLR 2021)",
+    "url": "https://arxiv.org/abs/2007.01162v2",
+    "pdf_sha256": "b46ffa1681aa32e38faa6c043197ef59f5f40eb79d0fd930b1a727519a3c463e"
+  },
+  "depth": "express",
+  "sections_read": [
+    "Abstract",
+    "1 Introduction (with Figure 1 caption)",
+    "2 TERM: Properties & Interpretations (Lemma 1, Interpretations 1 to 4, Figure 2 as text)",
+    "3 TERM Extended: Hierarchical Multi-Objective Tilting",
+    "4 Solving TERM (Algorithm 1)",
+    "5 TERM in Practice: Use Cases (opening paragraphs)",
+    "5.1 Mitigating Noisy Outliers: robust regression, Table 1, robust classification, low-quality annotators (page 6)",
+    "6 Related Work (page 9 part)",
+    "7 Conclusion",
+    "I.2 Complete case studies: robust regression (Table 5, Figures 11 and 12), robust classification (Table 6, Figure 13), adversarial or structured noise (Figure 14)",
+    "J Experimental Details (J.1 Datasets and models, J.2 Hyperparameters)",
+    "Discussion (page 44)"
+  ],
+  "pages_total": 44,
+  "pages_read": 12,
+  "pages_skimmed": 32,
+  "pages_read_list": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    38,
+    39,
+    42,
+    43,
+    44
+  ],
+  "figures_total": 20,
+  "figures_total_note": "14 numbered figures and 6 numbered tables in the PDF text",
+  "figures_inspected": [
+    "Table 1, page 6 (rendered image and LaTeX source)",
+    "Table 5, page 38 (rendered image and LaTeX source)",
+    "Figure 11, page 38 (rendered image)",
+    "Figure 12, page 38 (rendered image)",
+    "Table 6, page 39 (rendered image)",
+    "Figure 13, page 39 (rendered image)",
+    "Figure 14, page 39 (rendered image)"
+  ],
+  "code": {
+    "repo": "https://github.com/litian96/TERM",
+    "commit": "ac3c01db53b24404459ad3840efc4dcd9328eb26",
+    "license": "MIT",
+    "files_read": [
+      {
+        "path": "LICENSE",
+        "lines": 21
+      },
+      {
+        "path": "README.md",
+        "lines": 80
+      },
+      {
+        "path": "robust_regression/regression.py",
+        "lines": 218
+      },
+      {
+        "path": "robust_regression/create_datasets.py",
+        "lines": 75
+      }
+    ]
+  },
+  "excluded": [
+    {
+      "path": "robust_regression/crr.py",
+      "reason": "CRR baseline for Table 1; not read at express depth"
+    },
+    {
+      "path": "robust_regression/stir.py",
+      "reason": "STIR baseline for Table 1; not read at express depth"
+    },
+    {
+      "path": "README.md lines 81 to 183",
+      "reason": "other experiments; not on the reproduced path"
+    },
+    {
+      "path": "class_imbalance/, DRO/, fair_flearn/, fair_pca/, hierarchical/, noisy_annotator/, robust_classification/, toy_example/, properties/",
+      "reason": "other experiments; outside the reproduced code path"
+    },
+    {
+      "path": "paper pages 7, 8, 10 to 37, 40, 41",
+      "reason": "skimmed: theory, other use cases, references and proofs; nothing is claimed from them"
+    }
+  ],
+  "open_questions": [
+    "Table 1 does not say what the parenthesized numbers are. regression.py prints scipy.stats.sem over --num_trials (default 5), so they are probably standard errors over 5 random splits; confirm before comparing.",
+    "The README gives one generic command for robust regression: 'cd TERM/robust_regression; python regression.py --obj $OBJ --corrupt 1 --noise $NOISE'. Per-objective learning rates and iteration counts used for Table 1 are not reported (Appendix J.2 says they were tuned on validation data); the script defaults are t -2.0, lr 0.1, 10,000 iterations, 5 trials, dataset drug.",
+    "With --corrupt 1 the code also replaces the first fraction of validation targets with N(5, 5) noise, while test targets stay clean. The paper text mentions only training corruption.",
+    "N(5, 5) in the paper is ambiguous; the code uses np.random.normal(5, 5, ...), which is mean 5 and standard deviation 5.",
+    "Genie ERM in the code (--oracle 1) drops the first noise fraction of training rows and fits closed-form L2; check that this matches the reported Genie ERM row.",
+    "create_datasets.py imports sklearn.datasets.california_housing, an old module path; the drug path needs that import changed to run on current scikit-learn. Not yet tested.",
+    "regression.py imports cvxpy at the top even when --cvxpy 0; check that a cvxpy wheel exists for the chosen Python version.",
+    "Data terms for qsar.mat from the original curators (Olier et al. 2018) were not checked.",
+    "Run time is an estimate (45 iterative fits of 10,000 steps on a 3,268 x 412 matrix); a timing probe has not been run."
+  ]
+}

@@ -1,0 +1,290 @@
+{
+ "validator": "validate/validate_extension.py",
+ "label": "separately implemented local validation",
+ "run": "main",
+ "inputs": {
+  "results/runs/main/records.jsonl": "8b10f4c82ddaa7bae62e42c58f0b645403bc55a34cf7b374be73212aa47dece1",
+  "results/runs/main/progress.jsonl": "cd4e5a906d94f27618c41c922f29879bd345a76459ecbd1f57c3ff33107d31f2",
+  "results/runs/main/analysis.json": "036b034ec9980d2b99a31fd714c6bf4c5a3d86e98f48e99c178c2a34abaf0610",
+  "results/freeze.json": "3d3cf7cd9e89b752bb44e71467dae05db3027c56ec3f404601d1de091b58ec2d",
+  "private/third_party/TERM/robust_regression/data/qsar.mat": "b3cabe8fd388f5d44d6675e32b061fa4b134f64c1ac0c781d3313ef92653dd72",
+  "results/runs/main/receipts/s100-n0.2-gaussian.json.gz": "e96708476fe5f9d8aa2ede2fdc6c06150cee288da91189cbcb134b86b0f25936",
+  "results/runs/main/receipts/s100-n0.2-shuffle.json.gz": "8de8301cdaddeece8bbfb2f67d642bd81b72c2082b15f2438a554ddc1c274b87",
+  "results/runs/main/receipts/s100-n0.4-gaussian.json.gz": "7c43663694eed4dcd1a3c9d870d432881dff6416c1c5be6a41080e6e722e9ad5",
+  "results/runs/main/receipts/s100-n0.4-shuffle.json.gz": "b6d3a8361a04960389f68872cb6232e54db6c41e5530a699621f655b6c563b1a",
+  "results/runs/main/receipts/s100-n0.8-gaussian.json.gz": "0b6fe8e84867008316bf6703fb1d92d871dceed6df41189f71f55f8920a357e3",
+  "results/runs/main/receipts/s100-n0.8-shuffle.json.gz": "80a7dc3f5a2a5fde70c1217ac84277ed61f6c0c8a42c7f10600b8aee283081f6",
+  "results/runs/main/receipts/s101-n0.2-gaussian.json.gz": "e57b75217fb5f66b6c43cdc6fc0948ce57035d2b3300c6265a71c001f7023c46",
+  "results/runs/main/receipts/s101-n0.2-shuffle.json.gz": "7949a3db6bdfaa55f9b99fafd8c491c8fd0529c69a5365efa14e5af7cdf6e8b3",
+  "results/runs/main/receipts/s101-n0.4-gaussian.json.gz": "9e84af505d7ce6522fbc1071db07fefad7a56d0c3f3d61db5c43443ab242cb82",
+  "results/runs/main/receipts/s101-n0.4-shuffle.json.gz": "4a3e7cf88bc5f277793da3c3cb54787084ac207ae0b3b446804e37e503791eb0",
+  "results/runs/main/receipts/s101-n0.8-gaussian.json.gz": "470f10ac79ac11f07cf4599dfec9f4c5684b0dfd84bffa8cdf4a925c3adcffd7",
+  "results/runs/main/receipts/s101-n0.8-shuffle.json.gz": "4e023ce42d5278c810dc15ac432ef75989d753b6bc318eb0f70fc9b6869ee8eb",
+  "results/runs/main/receipts/s102-n0.2-gaussian.json.gz": "e487a65e29f1fb1be03f17672d151046ffc7c0b6cbb6fca2b50e01deb5c46d7b",
+  "results/runs/main/receipts/s102-n0.2-shuffle.json.gz": "0223fac9e0f9167f03a2dee80968eb17ad531ce764207bc4f391f4e237386dc5",
+  "results/runs/main/receipts/s102-n0.4-gaussian.json.gz": "39fcfb9c2cef01eb5bc9423f1c17069545561c11c4ffe3a3050f6d294c51a235",
+  "results/runs/main/receipts/s102-n0.4-shuffle.json.gz": "cc849fee2ae5eeb2aaa10006bf4063e6b8a32f153e397845d588c29c6b4cdb97",
+  "results/runs/main/receipts/s102-n0.8-gaussian.json.gz": "9afa4bd7852e604405494f403e54efb31f839bdb484fea136102312d2dbe0a34",
+  "results/runs/main/receipts/s102-n0.8-shuffle.json.gz": "be064854531f91fe62a4b36a7bbb56fe1a96c04c655091d47c1acab72a57e828",
+  "results/runs/main/receipts/s103-n0.2-gaussian.json.gz": "209bac1e323a2db6b552df9b3dbe65c05454ecb8db27298be7edd99980fd1224",
+  "results/runs/main/receipts/s103-n0.2-shuffle.json.gz": "bfd8cf2dfeef8c10e066b83514494a73c7619c6231e2b0da00df866acf18842f",
+  "results/runs/main/receipts/s103-n0.4-gaussian.json.gz": "87125d70b1e9459c831045075f48dfa8718058367afbbeb2234541d6baf306bc",
+  "results/runs/main/receipts/s103-n0.4-shuffle.json.gz": "e5c93e553baa3fc0a81d3cace57da6824fee8880795be6de7e40ae18e16c8382",
+  "results/runs/main/receipts/s103-n0.8-gaussian.json.gz": "9848a03e07efa31b84baa3fb5ed285e5fb9b3eb2e3bb000e540b3ed49c228ef6",
+  "results/runs/main/receipts/s103-n0.8-shuffle.json.gz": "76f6e03a667144a5dc111b28225ab4f16f87192ca1b9a6f1fc2313aaadcff7b1",
+  "results/runs/main/receipts/s104-n0.2-gaussian.json.gz": "573f98b91e4b608c3663db192aaa9d9e9675fb43c7a14cc6dcac982bc62fb1d4",
+  "results/runs/main/receipts/s104-n0.2-shuffle.json.gz": "4fd1cd77f69f999da141fe19bc188f6b14c13017cb621d95e155a7364670419f",
+  "results/runs/main/receipts/s104-n0.4-gaussian.json.gz": "e1151f7b7549dd5d7cd5fc0043248812eda4c9db550b97d288a984c784c054b1",
+  "results/runs/main/receipts/s104-n0.4-shuffle.json.gz": "50e9a04d22998e2989e5c449843467224b6278e32740d677a3d1e47f1d965b7a",
+  "results/runs/main/receipts/s104-n0.8-gaussian.json.gz": "bf7735a0209239111230f206f8ac7ac03549e5b5b5430e9ded0325782cf10d66",
+  "results/runs/main/receipts/s104-n0.8-shuffle.json.gz": "84661777b3a592a3c1462984b58af9636a0c8c4023cfc963531ffa5286f10ad7",
+  "results/runs/main/receipts/s105-n0.2-gaussian.json.gz": "6e135270c4f5bd1856291b4300b87888db3b8b6c1c8283576646c57869eacb91",
+  "results/runs/main/receipts/s105-n0.2-shuffle.json.gz": "2da46a5537609b10a221acee40604b58b58417409246f3ab1256a514539b5cb0",
+  "results/runs/main/receipts/s105-n0.4-gaussian.json.gz": "6a78c2266672d98f041f707451aef24fc457a4cd821118d141fc8000d5cd9643",
+  "results/runs/main/receipts/s105-n0.4-shuffle.json.gz": "00db9d25e1798fc7c44657e2b0709bebd20d65b268107bcb06b047b293c84877",
+  "results/runs/main/receipts/s105-n0.8-gaussian.json.gz": "36fdf0b85b6c0ea4fde5c03da39a28eb7fbf0aea85c54edf89d329bbbcad6e09",
+  "results/runs/main/receipts/s105-n0.8-shuffle.json.gz": "0e9f3d4cb491929028ae9732b055ff4efe4e981964bef991932c83f411cf5ec0",
+  "results/runs/main/receipts/s106-n0.2-gaussian.json.gz": "41538976b290e8b72471a0fcc10b37bd74bfde9a4fcfce70ff8648fa2857e1aa",
+  "results/runs/main/receipts/s106-n0.2-shuffle.json.gz": "257ba715b6b11a019f54b1ad8fd31d0f0d9683d02d3a44649957b89ad4135bc9",
+  "results/runs/main/receipts/s106-n0.4-gaussian.json.gz": "d869b16caea19111774dc00d14c697b962049c4f7d1bd0cf88c626655ee1725d",
+  "results/runs/main/receipts/s106-n0.4-shuffle.json.gz": "87ab28280b80df0bab966df176763c12e3e7fb6332dc8e5a1bfc68dad23263e0",
+  "results/runs/main/receipts/s106-n0.8-gaussian.json.gz": "c27d61e8c3b954fb1b22da305f1a3356854963be375559116cf4b83fb15749fb",
+  "results/runs/main/receipts/s106-n0.8-shuffle.json.gz": "f168d854b0946247ffe263c4b6056e06ffc506b074ee4a6d5505f98b15219f48",
+  "results/runs/main/receipts/s107-n0.2-gaussian.json.gz": "1c95ee8b8af662eae07ff6a53769fc6421b2d48109693ded1bb5f128494ab989",
+  "results/runs/main/receipts/s107-n0.2-shuffle.json.gz": "37a1628dd691b9047bacb813cb1171df0ae96430db4806728e2d466b1e3eec03",
+  "results/runs/main/receipts/s107-n0.4-gaussian.json.gz": "ff77ec5dd8e34fd4b2f003808105b9b5533641fda3bd56eb6ce2c71be5747bb8",
+  "results/runs/main/receipts/s107-n0.4-shuffle.json.gz": "a7d064687aae439b3531a6368ae41881311380f826154131a57123284e5a8cc9",
+  "results/runs/main/receipts/s107-n0.8-gaussian.json.gz": "89c705d8883b2390306611bfe8970fb147094a9ea73774cd005ec2cc4f1e07a9",
+  "results/runs/main/receipts/s107-n0.8-shuffle.json.gz": "66b3d6cdfff2c8b1ed3e1ffe6676443ce019f3f4a30191abde12b71e479dd168",
+  "results/runs/main/receipts/s108-n0.2-gaussian.json.gz": "8a038f1dc7710c592c25ff0029bc5fd3c424e8207f0f1532c5e9d5090b701ee5",
+  "results/runs/main/receipts/s108-n0.2-shuffle.json.gz": "84918ac5107afb6e4ac4760ab7ba43b3b557d739b575b85a1cbf13312da03376",
+  "results/runs/main/receipts/s108-n0.4-gaussian.json.gz": "a6eb14733fb28349aa55c1cc2ad3c5f4239a30d3282efd65beb50956120e623b",
+  "results/runs/main/receipts/s108-n0.4-shuffle.json.gz": "5e44e7f689cd6604082d8329611090b9df83ac783a24da0dfb9fda45bd7bb05c",
+  "results/runs/main/receipts/s108-n0.8-gaussian.json.gz": "414c6685dd82eede97d02d3d488d302f9b31825fb257fca72f200435c5526265",
+  "results/runs/main/receipts/s108-n0.8-shuffle.json.gz": "679b1e40b46c2f3e554f1e4fe5aa57171a335a00ffdc60ee78a8fddbb7cf9f65",
+  "results/runs/main/receipts/s109-n0.2-gaussian.json.gz": "dd093c01adc92d79e1a3193e8857930d23860e4e5cd30fc7afcdbbd14e7498f5",
+  "results/runs/main/receipts/s109-n0.2-shuffle.json.gz": "8261ea73ca2bf89f151fa6066669553ebb2245cc137b9c06da7dbdea5a68b5de",
+  "results/runs/main/receipts/s109-n0.4-gaussian.json.gz": "ead1c165e107865f3aebfc9fc48e264cf3c1f63266d1ee967c811989174d8bd9",
+  "results/runs/main/receipts/s109-n0.4-shuffle.json.gz": "027291005cc30b54c9f4ca4f58f6dd2709fe732b8d3e373a7f7ed52ac342cefd",
+  "results/runs/main/receipts/s109-n0.8-gaussian.json.gz": "312b544b9e7dc970808b1772fc1293ab53df95de9db6b4bfbad6a1d1c191cf37",
+  "results/runs/main/receipts/s109-n0.8-shuffle.json.gz": "90daa2942e8e8dc9135bd3fa5b2ad3daae1ae781e3871a745faad2d74cc27982",
+  "results/runs/main/receipts/s110-n0.2-gaussian.json.gz": "9e1fb71b759f15ac97575cb3c278f3c95c111acbe6e96cb179b89c563537bd50",
+  "results/runs/main/receipts/s110-n0.2-shuffle.json.gz": "54fbeaf453ce7706ca4714eee951a6d3c0bf6b09121dc7a83249bc1e0e36ea7c",
+  "results/runs/main/receipts/s110-n0.4-gaussian.json.gz": "4e66d035bccf2189619be8d5d52809cac020e0e5074e31d1f89d15ef231ed8aa",
+  "results/runs/main/receipts/s110-n0.4-shuffle.json.gz": "79ab860558c824275d8a6a4c2146fc47577a4bb64980e1748ca036a2dfc506e5",
+  "results/runs/main/receipts/s110-n0.8-gaussian.json.gz": "0e392a6c7bbaa06697ef8988de6ea17769f1adf0350db83370feb6773e7094a8",
+  "results/runs/main/receipts/s110-n0.8-shuffle.json.gz": "fb1e30cb86fdc76f8230e95e82d599788f28a6932fd17ee2d17b388e01819689",
+  "results/runs/main/receipts/s111-n0.2-gaussian.json.gz": "a09e186323fb457464bb810166ce8609b29ec314b3d1451606abf299fe1fb833",
+  "results/runs/main/receipts/s111-n0.2-shuffle.json.gz": "c0d4f806417a35e636a96eed4f0f3aca29dda494b5f403ac6128cf7910ba5d75",
+  "results/runs/main/receipts/s111-n0.4-gaussian.json.gz": "5b093dd5fd940950c257a15895696a0ed1d0ac5facc55d8a9c4b9ad267ad16da",
+  "results/runs/main/receipts/s111-n0.4-shuffle.json.gz": "5e5e3d2d21db7d04fe6ccf54273e9a76a1ad796591f3daff76dc0ac4d1c78f5d",
+  "results/runs/main/receipts/s111-n0.8-gaussian.json.gz": "06926e65220b5c6a177a36ca09458cfaf0d21820e02c76d51b6ab6934dbccbef",
+  "results/runs/main/receipts/s111-n0.8-shuffle.json.gz": "44d61d9f42ce73c436ce5c3032901c091a6f5532a598f44ae3d219110640b255",
+  "results/runs/main/receipts/s112-n0.2-gaussian.json.gz": "7aeeea63e58610906be2f37089da9c4e423aebdfb1a34aab5e2724c111fd65ca",
+  "results/runs/main/receipts/s112-n0.2-shuffle.json.gz": "e0a034ec15c5e03d119b33b669726d703b55b4a3cf6e5f2b377417c1ff549e61",
+  "results/runs/main/receipts/s112-n0.4-gaussian.json.gz": "b97566e4972e967590dc05b7eec07721f6687e598fe42a5bf90224a55e5b30f5",
+  "results/runs/main/receipts/s112-n0.4-shuffle.json.gz": "cf56eb77f8124eb4a7ba874ff44c66989d7427c486d373ae1e2808c60c973013",
+  "results/runs/main/receipts/s112-n0.8-gaussian.json.gz": "f8b2c627704f8b06fc28142429ef962c799949ce7064a264f34589e512c06407",
+  "results/runs/main/receipts/s112-n0.8-shuffle.json.gz": "b1842d4bead5e21958475c70a6ddd4cf03755f5813d1fea9cb1d5c975351c1f2",
+  "results/runs/main/receipts/s113-n0.2-gaussian.json.gz": "065f283b4238d57d94f36d73bbac8d1f21486822eb351db55c93f48b5fd419af",
+  "results/runs/main/receipts/s113-n0.2-shuffle.json.gz": "05b833e0239577957345fe6c72394a5434a21e018d74038c302d5ea898f64ef4",
+  "results/runs/main/receipts/s113-n0.4-gaussian.json.gz": "e68f2f370f7c78a126b195e03176ff938e6bbf465ecb854384d12591a01a614a",
+  "results/runs/main/receipts/s113-n0.4-shuffle.json.gz": "1fa2fd1989b78d4531427cef79f7f1b8bb80345f48811ea79eebc92671ea410d",
+  "results/runs/main/receipts/s113-n0.8-gaussian.json.gz": "4d2f8b9f0036a3595e44b8ebcc4005e9ec5228e35c02d45247b101a4f520d17d",
+  "results/runs/main/receipts/s113-n0.8-shuffle.json.gz": "9b4caf70b80d1e35a50cd66cfdeea2704a2b57ac94b1b8ab818f2436bb33c7ea",
+  "results/runs/main/receipts/s114-n0.2-gaussian.json.gz": "f7773b135469068c56f9a1662d3310ebf79229a2f246e67eecdc3fabc39b7cfe",
+  "results/runs/main/receipts/s114-n0.2-shuffle.json.gz": "801529d310cc0d89ab86f82e2f7b02e58c6d8214abccc396ce57c3b9cca62bf8",
+  "results/runs/main/receipts/s114-n0.4-gaussian.json.gz": "e9329fad078c7cbb03f9ef35569b5ee47349cfe55ca35385e99db9319d39864b",
+  "results/runs/main/receipts/s114-n0.4-shuffle.json.gz": "db69427d9cde908a005095a2c323c54fdf9e4f661a960085287282f54a3496bb",
+  "results/runs/main/receipts/s114-n0.8-gaussian.json.gz": "0c81630ab3f90ea4ad8bab47582bee6391b291c6a0562559ab7fc39495c9353d",
+  "results/runs/main/receipts/s114-n0.8-shuffle.json.gz": "66dd4d9bacbb13018ee9ae73c5e312616f0faf9af81f78671d09ff7139fd3c54",
+  "results/runs/main/receipts/s115-n0.2-gaussian.json.gz": "a618ff5ef79b549ccc6ad581d1bd773bd7cd4ab135093c98cd49778be798fbf9",
+  "results/runs/main/receipts/s115-n0.2-shuffle.json.gz": "0e7740b9e760a6375125adb1062afe73fe314fee3e4a305ae0e6260a016917eb",
+  "results/runs/main/receipts/s115-n0.4-gaussian.json.gz": "44cd085daab02b96038bcaa2a679f399266e17386963de7a8060738aaf56928f",
+  "results/runs/main/receipts/s115-n0.4-shuffle.json.gz": "e0bd80b8956f0077471571d0a4b2116e878f1b1b4a7d1289a8cf4d43a8b08b11",
+  "results/runs/main/receipts/s115-n0.8-gaussian.json.gz": "b63b21249fa40e81e638d4126262e80746a660738241d6248362f513823ece47",
+  "results/runs/main/receipts/s115-n0.8-shuffle.json.gz": "658d12f21269aff949958d2dda9d5c9c67b212cafb441ee48186738d171315b1",
+  "results/runs/main/receipts/s116-n0.2-gaussian.json.gz": "cef4b7b298542bbcf57a86935ce83b0b263ca8ce903278885d3c33b5837339b7",
+  "results/runs/main/receipts/s116-n0.2-shuffle.json.gz": "455e26731bb8c7fd5fa2923787b1ab537907b1c5020b5399ad55aac3824ac455",
+  "results/runs/main/receipts/s116-n0.4-gaussian.json.gz": "9d119b59145308ce028f71341b71c95e2a4ccb76c6e402d326fd72f7ce52d291",
+  "results/runs/main/receipts/s116-n0.4-shuffle.json.gz": "3313fb22da584157c0858cb51a3f1aed43a7ded19868e9d0a5b05cb12df99abf",
+  "results/runs/main/receipts/s116-n0.8-gaussian.json.gz": "5bd34548715117d42870065f5e44bb0cf825a5e47a9016594d85fc243c1dfb23",
+  "results/runs/main/receipts/s116-n0.8-shuffle.json.gz": "b9d3b6c8cca91135d91606cd8d78c8d7a81a39927a3fbb09318799cdf40c1333",
+  "results/runs/main/receipts/s117-n0.2-gaussian.json.gz": "0d9c2ced20032a49b01320bf96f9d01237748d888662f6ffa81da99ebbbe447f",
+  "results/runs/main/receipts/s117-n0.2-shuffle.json.gz": "0e1da6a6cbb22564b8044ff54e073fee02e0c0df64b9a0f6ad19870ff08d9d45",
+  "results/runs/main/receipts/s117-n0.4-gaussian.json.gz": "ca4a1aab67a5393a43c58cb69e8c1204ad7d5b3c96f17c250efcf9ab54637afc",
+  "results/runs/main/receipts/s117-n0.4-shuffle.json.gz": "a37d986cf7bdb1d808a530059fe01bc29da89d9799cb00733ffc85eeb51a5197",
+  "results/runs/main/receipts/s117-n0.8-gaussian.json.gz": "671139f47b3fdc984e50838b7b5872c6b1115e50216db3419617d39becd33cd1",
+  "results/runs/main/receipts/s117-n0.8-shuffle.json.gz": "2098c86052a5621e6fa5a06fbb28e4cb55a3e49b7b70975af76a18c2fb4eb25c",
+  "results/runs/main/receipts/s118-n0.2-gaussian.json.gz": "e43d9c8dc7b66a3d6d5f0370664bb2be8559e59ad0b6ed80122efcaee950a565",
+  "results/runs/main/receipts/s118-n0.2-shuffle.json.gz": "ccbf9ebec29c221885665a096a560786f88ec31d62f65b7396f2335a2210bcef",
+  "results/runs/main/receipts/s118-n0.4-gaussian.json.gz": "d02e8f7af7215315daf29b41c59543159da57abfaae41fffb0ec12768e5b536e",
+  "results/runs/main/receipts/s118-n0.4-shuffle.json.gz": "34a0b2ddb61c9e6978c3101039f6bb3b98889f7023ea830e450c3daa3c314a42",
+  "results/runs/main/receipts/s118-n0.8-gaussian.json.gz": "4a5f6ac5db61b66b41c82471f07949f31543c13fb2c64a3e805957d3d8b18237",
+  "results/runs/main/receipts/s118-n0.8-shuffle.json.gz": "e88d02ebc0b9dc177fe1332c887943fcf1e9bc598bc42ca6315aff308e948f99",
+  "results/runs/main/receipts/s119-n0.2-gaussian.json.gz": "a22d4a89be332689e6322c87b977eae6d84d25b9fb07ee5f846ba24c12f8e4ce",
+  "results/runs/main/receipts/s119-n0.2-shuffle.json.gz": "11a746be092c250e2fb9b043eff0c02e9594e8507858bed62cb490c90366e42a",
+  "results/runs/main/receipts/s119-n0.4-gaussian.json.gz": "9df439da99bc4cbe7efee227587965cea382d4e0a83039381edd1f92c7ae2210",
+  "results/runs/main/receipts/s119-n0.4-shuffle.json.gz": "6963725d733cc9a630bb1ae8540f7de66ec1d6ed9ea0c59d45d467819ecbadeb",
+  "results/runs/main/receipts/s119-n0.8-gaussian.json.gz": "05e78184ee5f435fde0a6253b381f1639a34c44c20df434878ff0d6163b05814",
+  "results/runs/main/receipts/s119-n0.8-shuffle.json.gz": "895265ffed3ee49a06f8c1ef5d70dea891ef9e787dd9e2deaf59065165fd7f7b",
+  "results/runs/main/receipts/s120-n0.2-gaussian.json.gz": "10ef776f7062f378bc1d2c5ff1c35d37b6ba1907d67d434387ef354b44e3d2f1",
+  "results/runs/main/receipts/s120-n0.2-shuffle.json.gz": "a855a2bae8a239727b5c2e5ed30af3a68b5ed71bb902d30173d4d27033b027c2",
+  "results/runs/main/receipts/s120-n0.4-gaussian.json.gz": "bc40d6e7d24f6827ba161c13b0ffe8ce1c4c54999f72f49cf23fba18d8b2f22c",
+  "results/runs/main/receipts/s120-n0.4-shuffle.json.gz": "1e1a524d7e3dc8b57e04d17dc7c6486f9124ff8f5c9c18e7a41464552df31f31",
+  "results/runs/main/receipts/s120-n0.8-gaussian.json.gz": "fc949b2e5108d166c9846c504fb99af3329801a908ca586ac9e5b8543559932f",
+  "results/runs/main/receipts/s120-n0.8-shuffle.json.gz": "f8a812343b34a946e76de22ac0ba50bfb7acd84e560e52ed68081e46137fc643",
+  "results/runs/main/receipts/s121-n0.2-gaussian.json.gz": "71636ebd30f90ab4367396731a5df5bd491e41edd1a3f586ab10215094a50e7f",
+  "results/runs/main/receipts/s121-n0.2-shuffle.json.gz": "902d6d5d7bc205fbc89f797ae497eea491c700e07c18afc2ab51376130e3c07b",
+  "results/runs/main/receipts/s121-n0.4-gaussian.json.gz": "af0a82fd5849847c20d1006a144fc12a72807e795925187cd4702a5321206414",
+  "results/runs/main/receipts/s121-n0.4-shuffle.json.gz": "56bae2b3315a1b5543682536ca150e012d7b074f1f44104ea1e4a5a8f2f24667",
+  "results/runs/main/receipts/s121-n0.8-gaussian.json.gz": "ee5a77ee0e1c1ea07078ea3181a86162cfcc82c4657ab2d6c2b0c15ad86e0ffd",
+  "results/runs/main/receipts/s121-n0.8-shuffle.json.gz": "728e1a45d8ff846da6dca9bd090e50236b5e2d8d0d36467427a14528c15683a9"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "records parse as JSON",
+   "ok": true,
+   "detail": "132 of 132 lines parse"
+  },
+  {
+   "name": "cohort membership: seeds 100 to 121 x 3 noise shares x 2 conditions, each once",
+   "ok": true,
+   "detail": "132 records against 132 expected; duplicates 0; missing []; extra []"
+  },
+  {
+   "name": "record order equals progress.jsonl order, every call ok",
+   "ok": true,
+   "detail": "132 progress lines, 132 records"
+  },
+  {
+   "name": "every record equals its receipt's printed output (identity, arguments, exit 0)",
+   "ok": true,
+   "detail": "0 problems; 132 records checked"
+  },
+  {
+   "name": "hashes: qsar.mat, receipt inputs and the 8 sealed files match PROTOCOL.md and results/freeze.json",
+   "ok": true,
+   "detail": "0 mismatches"
+  },
+  {
+   "name": "record identities: sizes, settings, finite values, closures, Genie equal across conditions",
+   "ok": true,
+   "detail": "0 problems in 132 records; 26 records have ERM at or below Genie ERM and NaN closures, as the protocol requires"
+  },
+  {
+   "name": "closed-form ERM and Genie ERM refit from qsar.mat for seeds [100, 110, 121] (all noise shares and conditions)",
+   "ok": true,
+   "detail": "36 fits, 72 RMSE values, largest difference 0, tolerance 1e-08"
+  },
+  {
+   "name": "every reported number in analysis.json equals the recomputation (1e-9 relative)",
+   "ok": true,
+   "detail": "190 values compared, 0 mismatches; not compared: ['primary.reason']"
+  },
+  {
+   "name": "outcome label recomputed from the PROTOCOL.md rules",
+   "ok": true,
+   "detail": "recomputed A, reported A"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: two record lines swapped",
+   "rejected": true,
+   "failed_checks": [
+    "record order equals progress.jsonl order, every call ok"
+   ]
+  },
+  {
+   "name": "conditions swapped for two splits at noise 0.4",
+   "rejected": true,
+   "failed_checks": [
+    "record order equals progress.jsonl order, every call ok",
+    "every record equals its receipt's printed output (identity, arguments, exit 0)",
+    "every reported number in analysis.json equals the recomputation (1e-9 relative)"
+   ]
+  },
+  {
+   "name": "score change: one TERM test RMSE raised by 0.05",
+   "rejected": true,
+   "failed_checks": [
+    "every record equals its receipt's printed output (identity, arguments, exit 0)",
+    "record identities: sizes, settings, finite values, closures, Genie equal across conditions",
+    "every reported number in analysis.json equals the recomputation (1e-9 relative)"
+   ]
+  },
+  {
+   "name": "membership: split 112 dropped from records, progress and receipts",
+   "rejected": true,
+   "failed_checks": [
+    "cohort membership: seeds 100 to 121 x 3 noise shares x 2 conditions, each once",
+    "every record equals its receipt's printed output (identity, arguments, exit 0)",
+    "every reported number in analysis.json equals the recomputation (1e-9 relative)",
+    "outcome label recomputed from the PROTOCOL.md rules"
+   ]
+  },
+  {
+   "name": "membership: split 112 relabelled as development seed 1",
+   "rejected": true,
+   "failed_checks": [
+    "cohort membership: seeds 100 to 121 x 3 noise shares x 2 conditions, each once",
+    "every record equals its receipt's printed output (identity, arguments, exit 0)",
+    "every reported number in analysis.json equals the recomputation (1e-9 relative)"
+   ]
+  },
+  {
+   "name": "label flip: one record's condition label flipped",
+   "rejected": true,
+   "failed_checks": [
+    "cohort membership: seeds 100 to 121 x 3 noise shares x 2 conditions, each once",
+    "record order equals progress.jsonl order, every call ok",
+    "every record equals its receipt's printed output (identity, arguments, exit 0)",
+    "every reported number in analysis.json equals the recomputation (1e-9 relative)",
+    "outcome label recomputed from the PROTOCOL.md rules"
+   ]
+  },
+  {
+   "name": "label flip: reported outcome A changed to C",
+   "rejected": true,
+   "failed_checks": [
+    "every reported number in analysis.json equals the recomputation (1e-9 relative)",
+    "outcome label recomputed from the PROTOCOL.md rules"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 0.29566433450387425,
+  "primary_ci95": [
+   0.25503464592250746,
+   0.33629402308524103
+  ],
+  "primary_half_width": 0.04062968858136678,
+  "n_splits": 22,
+  "t_quantile_21df": 2.079613844727662,
+  "splits_delta_above_eps": 22,
+  "splits_delta_below_minus_eps": 0,
+  "sign_test_p": 4.76837158203125e-07,
+  "weight_share_rise": 0.18065990650876812,
+  "weight_share_rise_ci95": [
+   0.17712155203388655,
+   0.1841982609836497
+  ],
+  "term_minus_l1_ci95": {
+   "gaussian": [
+    -0.22535206201220193,
+    -0.15374530485963617
+   ],
+   "shuffle": [
+    0.07145124605269332,
+    0.14078005608321717
+   ]
+  },
+  "outcome": "A",
+  "secondary_delta": {
+   "0.2": 0.06290613225159687,
+   "0.8": 2.76282081763625
+  }
+ }
+}

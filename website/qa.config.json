@@ -1,0 +1,17 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["term-plausible-errors-prefs"],
+  "steps": [
+    {"name": "select shuffled targets", "actions": [{"click": "#setting-shuffle"}], "expect": [{"text": ["#inspect-title", "Shuffled targets at 40% corruption"]}, {"text": ["#evidence-list", "21 of 22"]}]},
+    {"name": "select the paper's corruption", "actions": [{"click": "#setting-gaussian"}], "expect": [{"text": ["#inspect-title", "N\\(5, 5\\) replacement"]}, {"text": ["#evidence-list", "0 of 22"]}]},
+    {"name": "compare both corruptions", "actions": [{"click": "#compare"}], "expect": [{"visible": "#compare-panel"}, {"text": ["#shrink-line", "0\\.296"]}]},
+    {"name": "open method details", "actions": [{"click": "section[aria-labelledby=paper] summary"}], "expect": [{"visible": "section[aria-labelledby=paper] details dl"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "colorSchemes": ["dark"],
+  "export": {"before": [{"click": "#compare"}], "trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "minTabStops": 8
+}

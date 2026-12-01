@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Tilted losses when corrupted targets look plausible: a study of TERM</title>
+  <meta name="description" content="An independent study of Tilted Empirical Risk Minimization on the Drug Discovery regression task: the paper's setting rerun, and a test with shuffled instead of replaced targets.">
+  <script type="module" crossorigin src="/tilted-risk-shuffled-targets/assets/main-DN2zNswZ.js"></script>
+  <link rel="stylesheet" crossorigin href="/tilted-risk-shuffled-targets/assets/main-Bao-ppkO.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="masthead-name">TERM under plausible label errors</p>
+    <p class="masthead-meta">An independent study of one ICLR 2021 result</p>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="question">
+      <div class="hero-text">
+        <p class="tag">Question</p>
+        <h1 id="question">Does a tilted loss keep its edge when bad training targets look like real ones?</h1>
+        <p class="lead">Tilted Empirical Risk Minimization (TERM, ICLR 2021) gives training rows with large losses less weight. This study reruns one of the paper's results and then changes how the training targets are corrupted.</p>
+        <p class="tag">Setting: the paper's Table 1, N(5, 5) replacement at 20%, 40% and 80% corruption</p>
+        <h2 class="hero-sub">What the paper reported</h2>
+        <p>On the Drug Discovery regression task, with 20%, 40% or 80% of training targets replaced by draws from N(5, 5), the paper reports lower test RMSE for TERM with t = -2 than for least squares (ERM) and for L1 regression.</p>
+        <p class="tag">Setting: N(5, 5) replacement, 40% corruption</p>
+        <h2 class="hero-sub">The paper's setting, rerun on 22 evaluation splits</h2>
+        <p>TERM's test RMSE minus L1's was <span class="fig">-0.190</span> (95% interval <span class="fig">-0.225</span> to <span class="fig">-0.154</span>; negative favours TERM), and TERM was worse than L1 on <span class="fig">0</span> of <span class="fig">22</span> splits. L1 is the control: it gets the same data, optimizer and step budget and no knowledge of which rows are corrupted.</p>
+        <p class="actions"><a class="button" href="#inspector">Inspect both corruptions</a></p>
+      </div>
+      <figure class="card saved" aria-labelledby="saved-title">
+        <figcaption id="saved-title">Saved evidence card, paper's setting</figcaption>
+        <dl class="pair-list">
+          <dt>Corruption</dt><dd>40% of training targets replaced with N(5, 5) draws</dd>
+          <dt>Splits</dt><dd><span class="fig">22</span> evaluation splits</dd>
+          <dt>TERM minus L1</dt><dd><span class="fig">-0.190</span> test RMSE (95% interval <span class="fig">-0.225</span> to <span class="fig">-0.154</span>)</dd>
+          <dt>TERM worse than L1</dt><dd><span class="fig">0</span> of <span class="fig">22</span> splits</dd>
+          <dt>Claims</dt><dd>C5 and C6</dd>
+        </dl>
+      </figure>
+    </section>
+
+    <section aria-labelledby="paper">
+      <p class="tag">Setting: the paper, Drug Discovery regression</p>
+      <h2 id="paper">The paper: what it set out to do and how TERM works</h2>
+      <p>Ordinary training (empirical risk minimization, ERM) picks the model with the lowest average loss over the training rows, so a few rows with wildly wrong targets can pull the fit a long way. TERM replaces the average with a tilted average, controlled by one number, the tilt <var>t</var>:</p>
+      <p class="formula" aria-label="R tilde of t equals one over t times the log of the mean over rows of e to the t times the row's loss">R&#771;(<var>t</var>) = <span class="frac">1/<var>t</var></span> &middot; log( mean over rows of e<sup><var>t</var> &middot; loss</sup> )</p>
+      <p>Each row's gradient is weighted in proportion to e<sup><var>t</var> &middot; loss</sup>. With a negative tilt such as t = -2, a row whose loss is large gets little weight, so a target replaced by an absurd value stops steering the model. As <var>t</var> approaches 0 the objective returns to the plain average.</p>
+      <p>The paper tests this across classification, fairness, hierarchical and federated tasks. The one studied here is its Drug Discovery regression in Table 1: a linear model predicts bioactivity from <span class="fig">411</span> features of each compound, and 20%, 40% or 80% of the training targets are replaced with N(5, 5) draws before training.</p>
+      <details>
+        <summary>The four methods compared</summary>
+        <dl class="pair-list">
+          <dt>ERM</dt><dd>least squares on all training rows, closed form</dd>
+          <dt>L1</dt><dd>mean absolute error, trained by gradient descent; it grows linearly rather than quadratically with a residual, so wild targets pull it less</dd>
+          <dt>TERM, t = -2</dt><dd>the tilted squared loss, trained by gradient descent with the released default learning rate</dd>
+          <dt>Genie ERM</dt><dd>an oracle: least squares on the clean rows only, which no real method could know</dd>
+        </dl>
+      </details>
+    </section>
+
+    <section aria-labelledby="repro">
+      <p class="tag">Setting: N(5, 5) replacement, 2 development splits, released defaults</p>
+      <h2 id="repro">What we reproduced, and how close we came</h2>
+      <p>On <span class="fig">2</span> development splits, the authors' released script and our reimplementation agree on <span class="fig">20</span> of <span class="fig">20</span> test RMSE values (largest difference <span class="fig">0.0</span>). TERM and ERM land within <span class="fig">0.20</span> RMSE of Table 1 at all <span class="fig">3</span> noise shares; for example TERM gave <span class="fig">1.094</span> at 40% against the paper's <span class="fig">1.10</span>.</p>
+      <p>Two Table 1 cells differ under the released default settings. L1 at 40% gave <span class="fig">1.361</span> against the paper's <span class="fig">1.70</span>, and Genie ERM at 80% gave <span class="fig">1.772</span> against <span class="fig">1.04</span>; at 80% the released oracle fits <span class="fig">654</span> clean rows with <span class="fig">411</span> columns. The paper tuned per-objective settings it does not report, so we read both as differences in setup. Nothing in the study below uses Genie ERM at 80%, and the stronger L1 makes the control harder for TERM.</p>
+      <details>
+        <summary>Reproduction details</summary>
+        <p>The released script ran unmodified, with empty stand-ins for its cvxpy and old scikit-learn imports. Our reimplementation of the loader, the split, the corruption, ERM, TERM, L1 and Genie ERM then matched it value for value. The Huber, STIR and CRR rows of Table 1 were not run.</p>
+      </details>
+    </section>
+
+    <section aria-labelledby="study">
+      <p class="tag">Setting: shuffled targets against N(5, 5) replacement, 40% corruption</p>
+      <h2 id="study">Our study: what changes when the corrupted targets are shuffled</h2>
+      <p>Replacing targets with N(5, 5) draws gives the corrupted rows large losses, which is the case a tilted loss is built for. We asked what happens when the corrupted targets are plausible. On each of <span class="fig">22</span> evaluation splits the same 40% of training rows were corrupted in two ways: replaced with N(5, 5) draws, as in the paper, or shuffled among the corrupted rows, so each corrupted row carries another row's real target. The paper does not test shuffled targets for regression, so this is a difference in setup from its Table 1.</p>
+      <p>Across <span class="fig">22</span> of <span class="fig">22</span> evaluation splits, TERM's test RMSE edge over L1 shrank by a mean of <span class="fig">0.296</span> when the corrupted targets were shuffled instead of replaced (95% t interval <span class="fig">0.255</span> to <span class="fig">0.336</span>). The interval half-width is <span class="fig">0.041</span>, inside the <span class="fig">0.10</span> precision floor, and the whole interval lies above the frozen target of <span class="fig">0.10</span>; the frozen analysis script labels the outcome A. The shrink was above <span class="fig">0.01</span> on <span class="fig">22</span> of <span class="fig">22</span> splits and below <span class="fig">-0.01</span> on <span class="fig">0</span> of <span class="fig">22</span> (exact two-sided sign test p = <span class="fig">4.8e-7</span>).</p>
+      <div class="scroll-region" role="region" aria-label="Table: TERM minus L1 by corruption at 40%" tabindex="0">
+        <table>
+          <caption>TERM minus L1 test RMSE at 40% corruption (negative favours TERM)</caption>
+          <thead><tr><th scope="col">Corruption</th><th scope="col">TERM minus L1</th><th scope="col">95% interval</th><th scope="col">Splits where TERM is worse</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">N(5, 5) replacement (paper)</th><td class="fig">-0.190</td><td><span class="fig">-0.225</span> to <span class="fig">-0.154</span></td><td><span class="fig">0</span> of <span class="fig">22</span></td></tr>
+            <tr><th scope="row">Shuffled targets (our study)</th><td class="fig">0.106</td><td><span class="fig">0.071</span> to <span class="fig">0.141</span></td><td><span class="fig">21</span> of <span class="fig">22</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>So under shuffling the edge reversed rather than only shrinking. The weights show why. Of TERM's total weight, the <span class="fig">1,307</span> corrupted rows (out of <span class="fig">3,268</span> training rows) received <span class="fig">0.079</span> under N(5, 5) noise and <span class="fig">0.260</span> under shuffling; uniform weights would give <span class="fig">0.400</span>. The paired rise is <span class="fig">0.181</span> (95% interval <span class="fig">0.177</span> to <span class="fig">0.184</span>). This is the direction the paper's Lemma 1 predicts when corrupted rows no longer have larger losses than clean rows.</p>
+      <details>
+        <summary>How the study was run</summary>
+        <p>The protocol, code and lockfile were frozen locally before the evaluation run, not pre-registered in public. Every method used the released default learning rate and step budget; the endpoint was the change in TERM minus L1 between the two corruptions at 40%, with a decision rule written before the run.</p>
+      </details>
+    </section>
+
+    <section id="inspector" class="inspector" aria-labelledby="inspector-title" tabindex="-1">
+      <p class="tag">Setting: both corruptions, 40% corruption, 22 evaluation splits</p>
+      <h2 id="inspector-title">Evidence inspector</h2>
+      <p class="muted">Choose a corruption, read its evidence, put the other one beside it, and download the card. The bundled checker recomputes every value on the card from the study's results files.</p>
+      <p id="status" class="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+      <div id="error" class="error" hidden>
+        <p>The saved results could not be loaded, so the inspector is empty. The text above does not depend on them. Check the connection and try again.</p>
+        <button id="retry" type="button">Retry</button>
+      </div>
+      <div id="app" hidden></div>
+    </section>
+
+    <section aria-labelledby="secondary">
+      <p class="tag">Setting: shuffled targets against N(5, 5) replacement, 20% and 80% corruption</p>
+      <h2 id="secondary">Secondary, descriptive only: the other corruption levels</h2>
+      <p>The same shrink of TERM's edge over L1 was <span class="fig">0.063</span> at 20% corruption (<span class="fig">0.039</span> to <span class="fig">0.087</span>) and <span class="fig">2.763</span> at 80% (<span class="fig">2.634</span> to <span class="fig">2.892</span>).</p>
+    </section>
+
+    <section aria-labelledby="checks">
+      <p class="tag">Setting: the study run, 132 records</p>
+      <h2 id="checks">Checks on the result</h2>
+      <ul>
+        <li>A separately written validator passed <span class="fig">9</span> of <span class="fig">9</span> checks, recomputed the mean shrink as <span class="fig">0.2957</span> (<span class="fig">0.2550</span> to <span class="fig">0.3363</span>) and outcome A, refit ERM and Genie ERM in closed form for <span class="fig">3</span> splits (<span class="fig">36</span> fits, largest difference <span class="fig">0</span>), and rejected <span class="fig">7</span> of <span class="fig">7</span> planted corruptions.</li>
+        <li>A second run of the full study reproduced <span class="fig">132</span> of <span class="fig">132</span> records with a largest absolute difference of <span class="fig">0.0</span> over <span class="fig">25</span> compared fields (<span class="fig">4</span> timing fields excluded) and outcome A, in the existing locked environment rather than a freshly built one.</li>
+      </ul>
+      <details>
+        <summary>Evidence files</summary>
+        <ul class="files">
+          <li><code>results/runs/main/analysis.json</code>: the frozen analysis output</li>
+          <li><code>results/runs/main/records.jsonl</code>: one record per fit</li>
+          <li><code>results/main-validation.json</code>: the validator's report</li>
+          <li><code>results/rerun.json</code>: the rerun comparison</li>
+          <li><code>results/freeze.json</code> and <code>PROTOCOL.md</code>: the frozen protocol</li>
+          <li><code>claims.json</code>: every number on this page, with its evidence pointers</li>
+        </ul>
+      </details>
+    </section>
+
+    <section aria-labelledby="limits">
+      <p class="tag">Setting: the whole study, its design and its runs</p>
+      <h2 id="limits">Limits</h2>
+      <ul>
+        <li>One dataset (<span class="fig">4,085</span> compounds, <span class="fig">411</span> features), one tilt (t = -2), one control (L1) and the released default learning rate of 0.1, with no tuning for either method. A tuned TERM or a different tilt might keep part of its edge under shuffling.</li>
+        <li>Shuffling among corrupted rows is one model of plausible-value corruption, not every kind of label error.</li>
+        <li>The first planned endpoint, TERM's closure of the ERM-to-Genie gap, would have needed <span class="fig">572</span> splits to clear the precision floor, because shuffling barely hurts ERM; it was replaced before the protocol was frozen.</li>
+        <li>Not run: a rerun in a freshly built environment from the lockfile, and the Huber, STIR and CRR rows of Table 1.</li>
+        <li>Nothing here bears on the paper's classification, fairness, hierarchical or federated experiments.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="sources">
+      <p class="tag">Setting: sources</p>
+      <h2 id="sources">Sources and licenses</h2>
+      <details open>
+        <summary>Paper, code and data</summary>
+        <ul>
+          <li>Paper: Tian Li, Ahmad Beirami, Maziar Sanjabi and Virginia Smith, Tilted Empirical Risk Minimization, ICLR 2021, <a href="https://arxiv.org/abs/2007.01162v2">arXiv 2007.01162</a>, version 2 (CC BY 4.0). Table 1, Drug Discovery linear regression.</li>
+          <li>Code: the authors' MIT-licensed repository, <a href="https://github.com/litian96/TERM">github.com/litian96/TERM</a>, at commit ac3c01d. It was run unmodified; this site contains none of it.</li>
+          <li>Data: the Drug Discovery file distributed with that repository. The paper credits it to Diakonikolas and colleagues and, originally, to Olier and colleagues; the repository carries no separate data license, and the original terms were not checked.</li>
+          <li>Design checklist: Unslop by Damir Sokolovsky, CC BY 4.0.</li>
+        </ul>
+      </details>
+    </section>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of Tilted Empirical Risk Minimization (ICLR 2021); not affiliated with or endorsed by its authors.</p>
+  </footer>
+<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/tilted-risk-shuffled-targets">Source and supplied research evidence</a></p></body>
+</html>

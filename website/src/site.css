@@ -1,0 +1,165 @@
+/* Assay-record design: cool bench neutrals, one stain-blue accent for TERM and the selection. */
+:root {
+  color-scheme: light dark;
+  --page: #f4f6f6;
+  --panel: #ffffff;
+  --text: #172126;
+  --text-2: #3f4d54;
+  --muted: #56646b;
+  --ink: #105a70;
+  --on-ink: #ffffff;
+  --tint: #e1eff3;
+  --term: #2299bb;
+  --l1: #3a464c;
+  --genie: #76838a;
+  --edge: #76838a;
+  --hair: rgb(23 33 38 / 0.12);
+  --serif: Athelas, "Iowan Old Style", Georgia, serif;
+  --sans: "PT Sans", Seravek, "Segoe UI", sans-serif;
+  --mono: Menlo, "SF Mono", ui-monospace, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #101719;
+    --panel: #172125;
+    --text: #e3e9eb;
+    --text-2: #b9c5ca;
+    --muted: #9aa8ae;
+    --ink: #7fcde3;
+    --on-ink: #0c1416;
+    --tint: #163038;
+    --term: #4cb7d6;
+    --l1: #c7d1d5;
+    --genie: #87969c;
+    --edge: #87969c;
+    --hair: rgb(227 233 235 / 0.14);
+  }
+}
+
+body { background: var(--page); color: var(--text); font-family: var(--sans); font-size: 1rem; line-height: 1.6; }
+::selection { background: color-mix(in srgb, var(--term) 30%, transparent); }
+a { color: var(--ink); text-underline-offset: 0.2em; }
+.skip { background: var(--ink); color: var(--on-ink); border-radius: 4px; }
+
+/* Horizontal padding is in px so it does not grow with enlarged text and squeeze the reading column. */
+.masthead, main, footer { max-width: 72rem; margin-inline: auto; padding-inline: 16px; }
+@media (min-width: 48rem) { .masthead, main, footer { padding-inline: 24px; } }
+.masthead { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; justify-content: space-between; align-items: baseline; padding-block: 1rem; border-bottom: 1px solid var(--hair); }
+.masthead p { margin: 0; }
+.masthead-name { font-family: var(--serif); font-size: 1.25rem; }
+.masthead-meta { color: var(--muted); font-size: 0.8125rem; }
+
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.2; color: var(--text); margin: 0 0 0.5rem; font-variant-numeric: lining-nums; }
+h1 { font-size: 1.953rem; }
+h2 { font-size: 1.5625rem; }
+h3 { font-size: 1.25rem; }
+p, ul, dl { margin: 0 0 1rem; }
+ul { padding-inline-start: 1.25rem; }
+li { margin-bottom: 0.5rem; }
+.muted { color: var(--muted); }
+/* Auto hyphenation helps only narrow columns; on wider screens it chops words like "interval" for no gain. */
+@media (min-width: 40rem) { p, li, dd, td, th { hyphens: manual; } }
+.fig, .num, code, td { font-variant-numeric: tabular-nums; }
+.fig, code { font-family: var(--mono); font-size: 0.9em; }
+
+/* The setting tag: a small stain-blue square and the condition each claim below it belongs to. */
+.tag { display: flex; align-items: baseline; gap: 0.5rem; color: var(--ink); font-size: 0.8125rem; margin: 0 0 0.25rem; }
+.tag::before { content: ""; flex: none; width: 0.5rem; height: 0.5rem; background: var(--term); border-radius: 1px; transform: translateY(-0.05em); }
+
+main > section { max-width: 44rem; padding-block: 3rem 1rem; }
+main > section + section { border-top: 1px solid var(--hair); }
+
+.hero { max-width: none; display: grid; gap: 2rem; padding-block: 2.5rem 3rem; }
+.hero .lead { font-size: 1.125rem; color: var(--text-2); }
+.hero-sub { font-size: 1.25rem; margin-top: 1.5rem; }
+.actions { margin-top: 1.5rem; }
+.button, button.primary { display: inline-flex; align-items: center; min-height: 44px; padding: 0.5rem 20px; border-radius: 8px; background: var(--ink); color: var(--on-ink); text-decoration: none; border: 0; font-weight: 500; }
+@media (min-width: 64rem) {
+  .hero { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; gap: 3rem; }
+  h1 { font-size: 2.441rem; }
+}
+
+.card { background: var(--panel); border: 1px solid var(--hair); border-radius: 8px; padding: 1.5rem 16px; margin: 0; }
+@media (min-width: 48rem) { .card { padding-inline: 24px; } }
+.saved { border-top: 4px solid var(--term); }
+.saved figcaption { font-family: var(--serif); font-size: 1.25rem; margin-bottom: 1rem; }
+/* Label and value stack by default; two columns only when the panel itself is wide (rem here follows enlarged text). */
+.saved, .evidence { container-type: inline-size; }
+.pair-list { margin: 0; grid-template-columns: minmax(0, 1fr); }
+@container (min-width: 28rem) { .pair-list { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); } }
+.pair-list dt { color: var(--muted); font-size: 0.875rem; padding-top: 0.25rem; }
+.pair-list dd { margin: 0 0 0.5rem; }
+
+/* Athelas sets old-style figures, so the formula's "1" read as a small capital I; the formula uses the text face instead. */
+.formula { font-family: var(--sans); font-size: 1.25rem; padding: 1rem 16px; background: var(--panel); border: 1px solid var(--hair); border-radius: 8px; }
+.formula var, var { font-style: normal; font-family: var(--serif); }
+sup { white-space: nowrap; }
+
+details { border-top: 1px solid var(--hair); margin-top: 1rem; }
+details:last-child { border-bottom: 1px solid var(--hair); }
+summary { display: flex; align-items: center; cursor: pointer; color: var(--ink); padding-block: 0.5rem; }
+details[open] > summary { margin-bottom: 0.5rem; }
+details > :not(summary) { margin-bottom: 1rem; }
+
+table { border-collapse: collapse; width: 100%; margin-bottom: 1rem; }
+caption { text-align: start; color: var(--text-2); font-size: 0.875rem; padding-bottom: 0.5rem; }
+th, td { text-align: start; vertical-align: top; padding: 0.5rem 12px; border-bottom: 1px solid var(--hair); }
+thead th { font-weight: 500; color: var(--text-2); font-size: 0.875rem; }
+tbody th { font-weight: 400; }
+.scroll-region table { min-width: 34rem; }
+.sub { color: var(--muted); font-size: 0.875rem; }
+
+.inspector { max-width: none; }
+#app, .error { background: var(--panel); border: 1px solid var(--hair); border-radius: 12px; padding: 1.5rem 16px; }
+@media (min-width: 48rem) { #app, .error { padding-inline: 24px; } }
+@media (prefers-color-scheme: light) { #app { box-shadow: 0 1px 3px rgb(23 33 38 / 0.06); } }
+.status { color: var(--muted); font-size: 0.875rem; }
+.error p { margin-bottom: 1rem; }
+button { border-radius: 8px; border: 1px solid var(--edge); background: var(--panel); color: var(--text); padding: 0.5rem 16px; cursor: pointer; transition: background-color 150ms ease-out; }
+button:disabled { cursor: default; color: var(--muted); }
+@media (hover: hover) {
+  button:not(:disabled):not(.primary):hover, .segmented label:hover { background: var(--tint); }
+}
+
+.controls { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: end; margin-bottom: 1.5rem; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+legend { font-size: 0.875rem; color: var(--text-2); margin-bottom: 0.5rem; padding: 0; }
+.segmented { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.segmented legend { width: 100%; }
+.segmented label, .check { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0.5rem 12px; border: 1px solid var(--edge); border-radius: 8px; cursor: pointer; transition: background-color 150ms ease-out; }
+.segmented label:has(input:checked) { background: var(--tint); border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); color: var(--ink); }
+.check { border-color: transparent; padding-inline: 0; }
+input[type="radio"], input[type="checkbox"] { accent-color: var(--ink); width: 1.125rem; height: 1.125rem; min-height: 0; margin: 0; }
+
+.inspect-grid { display: grid; gap: 2rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 64rem) { .inspect-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; } }
+.evidence .how { color: var(--text-2); }
+.claim { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); white-space: nowrap; }
+
+.chart { margin: 0; }
+.chart figcaption { color: var(--text-2); font-size: 0.875rem; margin-top: 0.5rem; }
+.chart svg { display: block; width: 100%; min-width: 560px; height: auto; }
+.chart .band { fill: var(--tint); opacity: 0; transition: opacity 150ms ease-out; }
+.chart .band.on { opacity: 1; }
+.chart .col { fill: var(--muted); font: 500 15px var(--sans); }
+.chart .col.on { fill: var(--ink); }
+.chart .axis { stroke: var(--hair); stroke-width: 1; }
+.chart line.line-term { stroke: var(--term); stroke-width: 3.5; }
+.chart line.line-l1 { stroke: var(--l1); stroke-width: 2.5; }
+.chart line.line-genie { stroke: var(--genie); stroke-width: 2; stroke-dasharray: 6 5; }
+.chart .dot.line-term { fill: var(--term); }
+.chart .dot.line-l1 { fill: var(--l1); }
+.chart .dot.line-genie { fill: var(--genie); }
+.chart .lab { font: 15px var(--sans); fill: var(--text); }
+.chart .lab .num { font-family: var(--mono); font-size: 14px; }
+.chart .lab.line-term { fill: var(--ink); }
+
+.compare { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--hair); }
+.toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--hair); }
+.play, .export { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
+.play p, .export p { margin: 0; }
+.play[hidden] { display: none; }
+
+footer { border-top: 1px solid var(--hair); color: var(--muted); font-size: 0.875rem; padding-block: 1.5rem 2.5rem; margin-top: 3rem; }
+footer p { margin: 0 0 0.25rem; }

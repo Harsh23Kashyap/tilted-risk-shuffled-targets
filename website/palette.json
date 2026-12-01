@@ -1,0 +1,29 @@
+{
+ "pairs": [
+  {"name": "light: primary text on page", "fg": "#172126", "bg": "#f4f6f6", "kind": "text"},
+  {"name": "light: primary text on panel", "fg": "#172126", "bg": "#ffffff", "kind": "text"},
+  {"name": "light: secondary text on page", "fg": "#3f4d54", "bg": "#f4f6f6", "kind": "text"},
+  {"name": "light: muted text on panel", "fg": "#56646b", "bg": "#ffffff", "kind": "text"},
+  {"name": "light: muted text on page", "fg": "#56646b", "bg": "#f4f6f6", "kind": "text"},
+  {"name": "light: stain ink links and tags on page", "fg": "#105a70", "bg": "#f4f6f6", "kind": "text"},
+  {"name": "light: stain ink on selected tint", "fg": "#105a70", "bg": "#e1eff3", "kind": "text"},
+  {"name": "light: button text on stain ink", "fg": "#ffffff", "bg": "#105a70", "kind": "text"},
+  {"name": "light: TERM line (stain blue) on panel", "fg": "#2299bb", "bg": "#ffffff", "kind": "ui"},
+  {"name": "light: L1 line on panel", "fg": "#3a464c", "bg": "#ffffff", "kind": "ui"},
+  {"name": "light: Genie ERM dashed line on panel", "fg": "#76838a", "bg": "#ffffff", "kind": "ui"},
+  {"name": "light: control border on panel", "fg": "#76838a", "bg": "#ffffff", "kind": "ui"},
+  {"name": "light: focus ring on page", "fg": "#105a70", "bg": "#f4f6f6", "kind": "ui"},
+  {"name": "dark: primary text on page", "fg": "#e3e9eb", "bg": "#101719", "kind": "text"},
+  {"name": "dark: primary text on panel", "fg": "#e3e9eb", "bg": "#172125", "kind": "text"},
+  {"name": "dark: secondary text on page", "fg": "#b9c5ca", "bg": "#101719", "kind": "text"},
+  {"name": "dark: muted text on panel", "fg": "#9aa8ae", "bg": "#172125", "kind": "text"},
+  {"name": "dark: stain ink links and tags on page", "fg": "#7fcde3", "bg": "#101719", "kind": "text"},
+  {"name": "dark: stain ink on selected tint", "fg": "#7fcde3", "bg": "#163038", "kind": "text"},
+  {"name": "dark: button text on stain ink", "fg": "#0c1416", "bg": "#7fcde3", "kind": "text"},
+  {"name": "dark: TERM line (stain blue) on panel", "fg": "#4cb7d6", "bg": "#172125", "kind": "ui"},
+  {"name": "dark: L1 line on panel", "fg": "#c7d1d5", "bg": "#172125", "kind": "ui"},
+  {"name": "dark: Genie ERM dashed line on panel", "fg": "#87969c", "bg": "#172125", "kind": "ui"},
+  {"name": "dark: control border on panel", "fg": "#87969c", "bg": "#172125", "kind": "ui"},
+  {"name": "dark: focus ring on page", "fg": "#7fcde3", "bg": "#101719", "kind": "ui"}
+ ]
+}

@@ -1,0 +1,10 @@
+{"step": "original", "method": "erm", "noise": 0.2, "seconds": 2.003}
+{"step": "original", "method": "erm", "noise": 0.4, "seconds": 1.855}
+{"step": "original", "method": "erm", "noise": 0.8, "seconds": 1.978}
+{"step": "original", "method": "term", "noise": 0.2, "seconds": 7.017}
+{"step": "original", "method": "term", "noise": 0.4, "seconds": 7.103}
+{"step": "original", "method": "term", "noise": 0.8, "seconds": 7.505}
+{"step": "original", "method": "genie", "noise": 0.2, "seconds": 1.893}
+{"step": "original", "method": "genie", "noise": 0.4, "seconds": 1.665}
+{"step": "original", "method": "genie", "noise": 0.8, "seconds": 2.281}
+{"step": "original", "method": "l1", "noise": 0.4, "seconds": 5.113}
