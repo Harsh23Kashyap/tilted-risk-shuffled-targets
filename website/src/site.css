@@ -1,5 +1,6 @@
 /* Assay-record design: cool bench neutrals, one stain-blue accent for TERM and the selection. */
 :root {
+  --focus-ring: var(--text);
   color-scheme: light dark;
   --page: #f4f6f6;
   --panel: #ffffff;
