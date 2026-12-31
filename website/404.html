@@ -5,22 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <meta name="color-scheme" content="light dark">
-  <title>Page not found: TERM under plausible label errors</title>
+  <title>Page not found</title>
   <style>
-    :root { --page: #f4f6f6; --text: #172126; --ink: #105a70; }
-    @media (prefers-color-scheme: dark) { :root { --page: #101719; --text: #e3e9eb; --ink: #7fcde3; } }
-    body { margin: 0; background: var(--page); color: var(--text); font-family: "PT Sans", Seravek, "Segoe UI", sans-serif; line-height: 1.6; overflow-wrap: break-word; }
-    main { max-width: 40rem; margin: 0 auto; padding: 3rem 1.5rem; }
-    h1 { font-family: Athelas, "Iowan Old Style", Georgia, serif; font-weight: 400; font-size: 1.953rem; line-height: 1.2; margin: 0 0 1rem; }
-    a { color: var(--ink); display: inline-flex; align-items: center; min-height: 44px; }
-    a:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+    body { margin: 0; color: CanvasText; background: Canvas; font: 1rem/1.6 system-ui, sans-serif; }
+    main { max-width: 38rem; margin: 4rem auto; padding: 0 1rem; }
+    .skip { position: absolute; top: .5rem; left: .5rem; transform: translateY(-200%); }
+    .skip:focus { transform: none; }
+    a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
   </style>
 </head>
 <body>
-  <main id="main">
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main" tabindex="-1">
     <h1>Page not found</h1>
-    <p>This address is not part of the study of tilted losses under plausible label errors.</p>
-    <p><a href="/tilted-risk-shuffled-targets/">Back to the study</a></p>
+    <p>Check the address or <a href="/tilted-risk-shuffled-targets/">return to the study</a>.</p>
   </main>
 </body>
 </html>

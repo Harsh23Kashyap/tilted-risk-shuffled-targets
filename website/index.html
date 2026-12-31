@@ -3,7 +3,6 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
   <meta name="color-scheme" content="light dark">
   <title>Tilted losses when corrupted targets look plausible: a study of TERM</title>
   <meta name="description" content="An independent study of Tilted Empirical Risk Minimization on the Drug Discovery regression task: the paper's setting rerun, and a test with shuffled instead of replaced targets.">
@@ -14,11 +13,12 @@
     <p class="masthead-name">TERM under plausible label errors</p>
     <p class="masthead-meta">An independent study of one ICLR 2021 result</p>
   </header>
-  <main id="main">
+  <main id="main" tabindex="-1">
     <section class="hero" aria-labelledby="question">
       <div class="hero-text">
         <p class="tag">Question</p>
-        <h1 id="question">Does a tilted loss keep its edge when bad training targets look like real ones?</h1>
+        <h1 id="question">Does a tilted loss still help when training targets are shuffled?</h1>
+      <p><strong>The tilted loss beat absolute error under Gaussian noise but lost to it on 21 of 22 splits when targets were shuffled.</strong></p>
         <p class="lead">Tilted Empirical Risk Minimization (TERM, ICLR 2021) gives training rows with large losses less weight. This study reruns one of the paper's results and then changes how the training targets are corrupted.</p>
         <p class="tag">Setting: the paper's Table 1, N(5, 5) replacement at 20%, 40% and 80% corruption</p>
         <h2 class="hero-sub">What the paper reported</h2>
@@ -97,7 +97,7 @@
       <p class="muted">Choose a corruption, read its evidence, put the other one beside it, and download the card. The bundled checker recomputes every value on the card from the study's results files.</p>
       <p id="status" class="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
       <div id="error" class="error" hidden>
-        <p>The saved results could not be loaded, so the inspector is empty. The text above does not depend on them. Check the connection and try again.</p>
+        <p>Couldn’t load the saved results. Check your connection and try again.</p>
         <button id="retry" type="button">Retry</button>
       </div>
       <div id="app" hidden></div>

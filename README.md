@@ -1,5 +1,7 @@
 # TERM against L1 when corrupted regression targets are shuffled
 
+[Open the interactive study](https://harsh23kashyap.github.io/tilted-risk-shuffled-targets/)
+
 An independent study of Tilted Empirical Risk Minimization (Li, Beirami, Sanjabi and Smith, ICLR 2021, arXiv 2007.01162v2); not affiliated with or endorsed by its authors. Built by Harsh Kashyap.
 
 ## What this is
