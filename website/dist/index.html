@@ -46,7 +46,7 @@
       <p class="tag">Setting: the paper, Drug Discovery regression</p>
       <h2 id="paper">The paper: what it set out to do and how TERM works</h2>
       <p>Ordinary training (empirical risk minimization, ERM) picks the model with the lowest average loss over the training rows, so a few rows with wildly wrong targets can pull the fit a long way. TERM replaces the average with a tilted average, controlled by one number, the tilt <var>t</var>:</p>
-      <p class="formula" aria-label="R tilde of t equals one over t times the log of the mean over rows of e to the t times the row's loss">R&#771;(<var>t</var>) = <span class="frac">1/<var>t</var></span> &middot; log( mean over rows of e<sup><var>t</var> &middot; loss</sup> )</p>
+      <p class="formula"><span role="math" aria-label="R tilde of t equals one over t times the log of the mean over rows of e to the t times the row's loss"><span aria-hidden="true">R&#771;(<var>t</var>) = <span class="frac">1/<var>t</var></span> &middot; log( mean over rows of e<sup><var>t</var> &middot; loss</sup> )</span></span></p>
       <p>Each row's gradient is weighted in proportion to e<sup><var>t</var> &middot; loss</sup>. With a negative tilt such as t = -2, a row whose loss is large gets little weight, so a target replaced by an absurd value stops steering the model. As <var>t</var> approaches 0 the objective returns to the plain average.</p>
       <p>The paper tests this across classification, fairness, hierarchical and federated tasks. The one studied here is its Drug Discovery regression in Table 1: a linear model predicts bioactivity from <span class="fig">411</span> features of each compound, and 20%, 40% or 80% of the training targets are replaced with N(5, 5) draws before training.</p>
       <details>
