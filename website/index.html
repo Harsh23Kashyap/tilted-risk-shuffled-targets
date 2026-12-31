@@ -42,7 +42,7 @@
 
     <section aria-labelledby="paper">
       <p class="tag">Setting: the paper, Drug Discovery regression</p>
-      <h2 id="paper">The paper: what it set out to do and how TERM works</h2>
+      <h2 id="paper">How TERM handles unusual training targets</h2>
       <p>Ordinary training (empirical risk minimization, ERM) picks the model with the lowest average loss over the training rows, so a few rows with wildly wrong targets can pull the fit a long way. TERM replaces the average with a tilted average, controlled by one number, the tilt <var>t</var>:</p>
       <p class="formula"><span role="math" aria-label="R tilde of t equals one over t times the log of the mean over rows of e to the t times the row's loss"><span aria-hidden="true">R&#771;(<var>t</var>) = <span class="frac">1/<var>t</var></span> &middot; log( mean over rows of e<sup><var>t</var> &middot; loss</sup> )</span></span></p>
       <p>Each row's gradient is weighted in proportion to e<sup><var>t</var> &middot; loss</sup>. With a negative tilt such as t = -2, a row whose loss is large gets little weight, so a target replaced by an absurd value stops steering the model. As <var>t</var> approaches 0 the objective returns to the plain average.</p>
@@ -60,7 +60,7 @@
 
     <section aria-labelledby="repro">
       <p class="tag">Setting: N(5, 5) replacement, 2 development splits, released defaults</p>
-      <h2 id="repro">What we reproduced, and how close we came</h2>
+      <h2 id="repro">Reproducing the reported prediction errors</h2>
       <p>On <span class="fig">2</span> development splits, the authors' released script and our reimplementation agree on <span class="fig">20</span> of <span class="fig">20</span> test RMSE values (largest difference <span class="fig">0.0</span>). TERM and ERM land within <span class="fig">0.20</span> RMSE of Table 1 at all <span class="fig">3</span> noise shares; for example TERM gave <span class="fig">1.094</span> at 40% against the paper's <span class="fig">1.10</span>.</p>
       <p>Two Table 1 cells differ under the released default settings. L1 at 40% gave <span class="fig">1.361</span> against the paper's <span class="fig">1.70</span>, and Genie ERM at 80% gave <span class="fig">1.772</span> against <span class="fig">1.04</span>; at 80% the released oracle fits <span class="fig">654</span> clean rows with <span class="fig">411</span> columns. The paper tuned per-objective settings it does not report, so we read both as differences in setup. Nothing in the study below uses Genie ERM at 80%, and the stronger L1 makes the control harder for TERM.</p>
       <details>
