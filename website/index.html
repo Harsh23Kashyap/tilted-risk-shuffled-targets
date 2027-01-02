@@ -16,17 +16,18 @@
   <main id="main" tabindex="-1">
     <section class="hero" aria-labelledby="question">
       <div class="hero-text">
-        <p class="tag">Question</p>
-        <h1 id="question">Does a tilted loss still help when training targets are shuffled?</h1>
-      <p><strong>The tilted loss beat absolute error under Gaussian noise but lost to it on 21 of 22 splits when targets were shuffled.</strong></p>
-        <p class="lead">Tilted Empirical Risk Minimization (TERM, ICLR 2021) gives training rows with large losses less weight. This study reruns one of the paper's results and then changes how the training targets are corrupted.</p>
+        <h1 id="question">When does a tilted loss help?</h1>
+        <p>With 40% of training targets corrupted, TERM’s test RMSE was <strong>0.190 lower</strong> than L1 under Gaussian replacement and <strong>0.106 higher</strong> under shuffling, across 22 evaluation splits.</p>
+        <p class="actions"><a class="button" href="#inspector">Compare the two corruption settings</a></p>
+        <details>
+          <summary>See the paper’s setup and the control</summary>
         <p class="tag">Setting: the paper's Table 1, N(5, 5) replacement at 20%, 40% and 80% corruption</p>
         <h2 class="hero-sub">What the paper reported</h2>
         <p>On the Drug Discovery regression task, with 20%, 40% or 80% of training targets replaced by draws from N(5, 5), the paper reports lower test RMSE for TERM with t = -2 than for least squares (ERM) and for L1 regression.</p>
         <p class="tag">Setting: N(5, 5) replacement, 40% corruption</p>
         <h2 class="hero-sub">The paper's setting, rerun on 22 evaluation splits</h2>
         <p>TERM's test RMSE minus L1's was <span class="fig">-0.190</span> (95% interval <span class="fig">-0.225</span> to <span class="fig">-0.154</span>; negative favours TERM), and TERM was worse than L1 on <span class="fig">0</span> of <span class="fig">22</span> splits. L1 is the control: it gets the same data, optimizer and step budget and no knowledge of which rows are corrupted.</p>
-        <p class="actions"><a class="button" href="#inspector">Inspect both corruptions</a></p>
+        </details>
       </div>
       <figure class="card saved" aria-labelledby="saved-title">
         <figcaption id="saved-title">Saved evidence card, paper's setting</figcaption>
